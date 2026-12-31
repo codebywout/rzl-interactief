@@ -1,0 +1,47 @@
+/* Design system naar Fluent 2 en Windows 11, overgenomen van het scoutskermis-dashboard.
+   Gebruik in styles.css altijd deze variabelen, nooit een losse kleur, hoek, lettergrootte of schaduw.
+   Lagen: --mica is de ondergrond van menu en titelbalk, --bg de inhoud erop, --vlak een kaart, --vul een rustig vlak in een kaart. */
+:root{
+  --wit:#fff;
+  --letter:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;--letter-kop:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;--letter-code:"Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace;
+  --t-mini:.75rem;--t-klein:.8125rem;--t:.875rem;--t-kop:1rem;--t-titel:1.25rem;
+  --hoek-s:4px;--hoek-m:8px;--hoek-rond:999px;--knop:32px;
+  --snel:.1s;--gewoon:.2s;--in:cubic-bezier(.1,.9,.2,1);--vlot:cubic-bezier(.33,0,.67,1);
+  --merk:#0f6cbd;--merk-donker:#115ea3;--merk-diep:#0c3b5e;--vast-groen:#0e700e;
+}
+:root{
+  --mica:#f1f2f4;--bg:#f9f9f9;--vlak:#fff;--vul:#f3f3f3;--zweef:#f0f0f0;--druk:#e6e6e6;
+  --rand:#e3e3e3;--rand-zacht:#ededed;--veld:#d1d1d1;--veld-sterk:#616161;
+  --inkt:#242424;--zacht:#5c5c5c;--stam:#0f6cbd;--stam-d:#115ea3;--stam-l:#e8f2fb;--focus:#242424;
+  --goed:#0e6b0e;--goed-l:#e4f3e4;--laat:#b10e1c;--laat-l:#fce8ea;--let:#7a4f00;--let-l:#fcf0cf;
+  --doek:#0006;--diep-2:0 0 2px #0000001a,0 1px 2px #0000001f;--diep-16:0 0 2px #0000001f,0 8px 16px #00000024;
+  --lucht:#eaf4fc;--water:#8cc4ec;--water-d:#69aede;--gras:#79b36a;--aarde:#8a6547;
+  color-scheme:light;
+}
+@media screen and (prefers-color-scheme:dark){:root{
+  --mica:#1c1c1e;--bg:#232323;--vlak:#2d2d2d;--vul:#383838;--zweef:#3a3a3a;--druk:#444;
+  --rand:#404040;--rand-zacht:#383838;--veld:#5c5c5c;--veld-sterk:#a6a6a6;
+  --inkt:#f5f5f5;--zacht:#bdbdbd;--stam:#62abf5;--stam-d:#8cc2f8;--stam-l:#1f3549;--focus:#fff;
+  --goed:#8fd68f;--goed-l:#1c3d1c;--laat:#f5a3aa;--laat-l:#4f1c21;--let:#f2cb6c;--let-l:#46360d;
+  --doek:#0009;--diep-2:0 0 2px #0000003d,0 1px 2px #00000047;--diep-16:0 0 2px #0000003d,0 8px 16px #0000005c;
+  --lucht:#26323d;--water:#2f6690;--water-d:#275777;--gras:#4c7c42;--aarde:#5f4632;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--inkt);font:var(--t)/1.5 var(--letter);-webkit-font-smoothing:antialiased;accent-color:var(--merk);
+  background:radial-gradient(70vw 60vh at 0 0,color-mix(in srgb,var(--stam) 9%,transparent),transparent 70%),radial-gradient(60vw 50vh at 100% 0,color-mix(in srgb,var(--stam) 6%,transparent),transparent 70%),var(--mica);background-attachment:fixed}
+h1,h2,h3{font-family:var(--letter-kop);font-weight:600}a{color:var(--stam-d);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.ico{width:20px;height:20px;fill:currentColor;flex:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--knop);padding:0 12px;border:1px solid var(--veld);border-radius:var(--hoek-s);background:var(--vlak);color:var(--inkt);font:inherit;cursor:pointer;white-space:nowrap;transition:background-color var(--snel) var(--vlot),border-color var(--snel) var(--vlot)}
+button:active{background:var(--druk)}button:disabled{opacity:.5;cursor:default}
+button.p{background:var(--merk);border-color:var(--merk);color:var(--wit);font-weight:600}button.p:active{background:var(--merk-diep)}
+@media(hover:hover) and (pointer:fine){button:hover{background:var(--zweef)}button.p:hover{background:var(--merk-donker);border-color:var(--merk-donker)}button:disabled:hover{background:var(--vlak)}button.p:disabled:hover{background:var(--merk)}}
+.tabs>a{position:relative;transition:color var(--snel) var(--vlot)}.tabs>a::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:var(--hoek-rond)}
+.tabs>a[aria-current]{color:var(--inkt);font-weight:600}.tabs>a[aria-current]::after{background:var(--stam)}
+@media(hover:hover) and (pointer:fine){.tabs>a:hover{color:var(--inkt)}.tabs>a:not([aria-current]):hover::after{background:var(--veld)}}
+@media(pointer:coarse){:root{--knop:40px}}
+@media(max-width:640px){:root{--t:.9375rem}}
+@media(prefers-contrast:more){:root{--rand:var(--veld-sterk);--veld:var(--veld-sterk);--zacht:var(--inkt)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(forced-colors:active){[aria-current]{outline:2px solid Highlight;outline-offset:-2px}}

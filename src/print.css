@@ -1,0 +1,19 @@
+/* ---- afdrukken: de hele pagina, met de indeling van een computerscherm ----
+   build.js laat de regels voor kleine schermen enkel op een scherm gelden. zoom maakt A4 even breed als de inhoud op een computer. */
+@page{size:A4;margin:12mm}
+@media print{
+  *,::before,::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  html,body{height:auto}body{display:block;overflow:visible;background:none;zoom:.72}body::before,.skip,#menu,#doek,#menuknop,#zoek,.afronden,.blader{display:none!important}
+  #top{padding:0 0 10px}#titel{white-space:normal;overflow:visible;font-size:26px}
+  main{margin:0;padding:0;overflow:visible}
+  .handboek{max-width:none}.blad{display:block}.blad>*+*{margin-top:16px}
+  .speelplek{position:static}
+  #app [style*="min-height"]{min-height:0!important}
+  .schuif,.code,.codeblok,.formule,.som{overflow:visible}.schuif{background:none}.code span{white-space:pre-wrap;width:auto}
+  h2,h3,.codetitel,.spelkop{break-after:avoid}
+  svg.beeld,tr,.kader,.kern,.vraagje,.naast,.speler,.keten,.draai,.formule,.vak>details,li{break-inside:avoid}
+  /* Een kaart blijft heel als ze op een blad past. Een lijst vragen mag wel tussen twee vragen breken. */
+  .vak:not(:has(.vraagje+.vraagje,details)){break-inside:avoid}.vak,.code{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .code,.uitvoer,#app .schuif{max-height:none!important}textarea{field-sizing:content;height:auto!important;max-height:none;overflow:visible;resize:none}
+  p{orphans:3;widows:3}
+}
